@@ -1,0 +1,951 @@
+<!-- Telegram fitness bot — user flow storyboard -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ФІТБОТ — Шлях користувача</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+  rel="stylesheet"
+/>
+<style>
+  :root {
+    --ink: #15191e;
+    --slate: #5a6472;
+    --canvas: #e9ecf1;
+    --paper: #ffffff;
+    --line: #d5dbe3;
+    --tg: #229ed9;
+    --tg-deep: #1b7fb0;
+    --gold: #c98a1e;
+    --gold-soft: #f6e7c7;
+    --gold-ink: #6b4a0c;
+    --chat-bg: #cfe0ee;
+    --bubble: #ffffff;
+    --ok: #1e9e6a;
+    --shadow:
+      0 1px 2px rgba(20, 24, 30, 0.08), 0 8px 24px rgba(20, 24, 30, 0.07);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: "Manrope", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+
+  /* HERO */
+  header.hero {
+    background:
+      radial-gradient(
+        120% 90% at 88% -10%,
+        rgba(34, 158, 217, 0.16),
+        transparent 60%
+      ),
+      radial-gradient(
+        90% 80% at 0% 0%,
+        rgba(201, 138, 30, 0.14),
+        transparent 55%
+      ),
+      var(--ink);
+    color: #fff;
+    padding: 60px 0 52px;
+    position: relative;
+    overflow: hidden;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #9fb6c6;
+    margin: 0 0 18px;
+  }
+  h1.title {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 800;
+    font-size: clamp(38px, 7vw, 82px);
+    line-height: 0.95;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  h1.title .lock {
+    color: var(--gold);
+  }
+  .lede {
+    margin: 22px 0 0;
+    max-width: 48ch;
+    font-size: clamp(16px, 2vw, 19px);
+    color: #cdd8e1;
+    font-weight: 500;
+  }
+  .hero-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 12px;
+    color: #9fb6c6;
+    border: 1px solid #38424d;
+    border-radius: 999px;
+    padding: 4px 12px;
+  }
+
+  /* SECTION SCAFFOLD */
+  section {
+    padding: 58px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .kicker {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: 0 0 12px;
+  }
+  .kicker .no {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    padding: 3px 11px;
+    flex: none;
+  }
+  .kicker h2 {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: clamp(22px, 3.4vw, 34px);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    color: var(--slate);
+    max-width: 64ch;
+    margin: 0 0 34px;
+    font-size: 15.5px;
+  }
+
+  /* STORYBOARD */
+  .storyboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 34px 24px;
+  }
+  .pcell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .pnum {
+    position: absolute;
+    top: -14px;
+    left: -10px;
+    z-index: 3;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #fff;
+    font-family: "Unbounded";
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(201, 138, 30, 0.4);
+  }
+  .pcap {
+    margin: 12px 4px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .pcap small {
+    display: block;
+    font-weight: 500;
+    color: var(--slate);
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .phone {
+    background: #0e1116;
+    border-radius: 30px;
+    padding: 9px;
+    box-shadow: 0 14px 32px rgba(20, 24, 30, 0.2);
+  }
+  .phone .notch {
+    height: 18px;
+    display: flex;
+    justify-content: center;
+  }
+  .phone .notch::after {
+    content: "";
+    width: 70px;
+    height: 5px;
+    border-radius: 99px;
+    background: #2a2f37;
+    margin-top: 6px;
+  }
+  .scr {
+    background: var(--chat-bg);
+    border-radius: 21px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+  }
+  .tg-top {
+    background: var(--paper);
+    padding: 8px 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tg-top .ava {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--tg), var(--gold));
+    flex: none;
+  }
+  .tg-top .nm {
+    font-weight: 700;
+    font-size: 12.5px;
+    line-height: 1.1;
+  }
+  .tg-top .st {
+    font-size: 10px;
+    color: var(--ok);
+  }
+  .chat {
+    padding: 11px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+  .bub {
+    background: var(--bubble);
+    align-self: flex-start;
+    max-width: 90%;
+    padding: 8px 10px;
+    border-radius: 13px 13px 13px 4px;
+    font-size: 12px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
+    line-height: 1.4;
+  }
+  .bub.me {
+    align-self: flex-end;
+    background: #e5fcd6;
+    border-radius: 13px 13px 4px 13px;
+  }
+  .bub.ok {
+    background: #e4f4ec;
+  }
+  .bub .muted {
+    color: var(--slate);
+    font-size: 11px;
+  }
+  .bub b {
+    font-weight: 700;
+  }
+  .kb {
+    display: grid;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .kb.two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kb.full {
+    align-self: stretch;
+  }
+  .btn {
+    background: var(--paper);
+    border: none;
+    border-radius: 10px;
+    padding: 8px 6px;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--tg-deep);
+    cursor: default;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .btn.gold {
+    color: var(--gold-ink);
+    background: linear-gradient(180deg, #fff7e6, #f8e9c6);
+  }
+  .btn.locked {
+    color: var(--slate);
+  }
+  .btn.crown {
+    background: linear-gradient(180deg, #fbefc9, #f2d98c);
+    color: var(--gold-ink);
+    font-weight: 700;
+  }
+  .btn.cta {
+    background: var(--tg);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(34, 158, 217, 0.4);
+  }
+  .pricetag {
+    float: right;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 500;
+    color: var(--gold-ink);
+  }
+
+  /* invoice card */
+  .invoice {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    align-self: flex-start;
+    width: 92%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--line);
+  }
+  .invoice .ih {
+    background: linear-gradient(135deg, #0e1116, #2a3340);
+    color: #fff;
+    padding: 14px 12px;
+  }
+  .invoice .ih .t {
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .invoice .ih .d {
+    font-size: 10.5px;
+    color: #aab8c4;
+    margin-top: 2px;
+  }
+  .invoice .ir {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 12px;
+    font-size: 11.5px;
+    border-bottom: 1px solid var(--line);
+  }
+  .invoice .ir b {
+    font-family: "JetBrains Mono", monospace;
+  }
+  .invoice .pay {
+    display: block;
+    background: var(--tg);
+    color: #fff;
+    text-align: center;
+    padding: 11px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* video thumb */
+  .vid {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    align-self: flex-start;
+    width: 92%;
+    aspect-ratio: 16/10;
+    background: linear-gradient(135deg, #1b7fb0, #15191e);
+  }
+  .vid::after {
+    content: "▶";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 22px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+  .vid .dur {
+    position: absolute;
+    bottom: 6px;
+    right: 7px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 9.5px;
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  /* SECTIONS OVERVIEW */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .card .ic {
+    font-size: 24px;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .card h3 {
+    margin: 0 0 6px;
+    font-family: "Unbounded";
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--slate);
+  }
+  .card.feature {
+    background: linear-gradient(180deg, #fffbf2, #fbf3df);
+    border-color: #e9d29a;
+  }
+  .card.feature h3 {
+    color: var(--gold-ink);
+  }
+  .card .chiplist {
+    margin: 10px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .card .chiplist span {
+    font-size: 12px;
+    background: #f1f4f8;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 3px 9px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .card.feature .chiplist span {
+    background: #fff;
+    border-color: #e9d29a;
+    color: var(--gold-ink);
+  }
+
+  footer {
+    padding: 40px 0 60px;
+    color: var(--slate);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  @media (max-width: 1000px) {
+    .storyboard {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 760px) {
+    .storyboard {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px 18px;
+    }
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 460px) {
+    .storyboard {
+      grid-template-columns: 1fr;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--tg);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Telegram-бот · Шлях користувача</p>
+    <h1 class="title">ФІТБОТ <span class="lock">🔒→💪</span></h1>
+    <p class="lede">
+      Уся подорож користувача — крок за кроком, екран за екраном. Від запуску
+      бота до першого тренування.
+    </p>
+    <span class="hero-tag">Робоча назва — замінюється на вашу</span>
+  </div>
+</header>
+
+<!-- 01 — STORYBOARD -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal">
+      <span class="no">01</span>
+      <h2>Крок за кроком</h2>
+    </div>
+    <p class="sub">
+      Так користувач рухається ботом — від першого «привіт» до тренувань. Кожен
+      екран — реальний вигляд у Telegram.
+    </p>
+
+    <div class="storyboard">
+      <!-- 1 -->
+      <div class="pcell reveal">
+        <span class="pnum">1</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="tg-top">
+              <span class="ava"></span>
+              <div>
+                <div class="nm">Т</div>
+                <div class="st">бот</div>
+              </div>
+            </div>
+            <div class="chat">
+              <div class="bub">
+                <b>Вітаю! 👋</b><br />Я ФІТБОТ — твій тренер у Telegram.
+              </div>
+              <div class="bub">
+                Тут — програми тренувань за групами м'язів. Тисни, щоб почати 👇
+              </div>
+              <div class="kb full">
+                <button class="btn cta">🚀 Почати</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pcap">Запускає бота<small>команда /start</small></p>
+      </div>
+
+      <!-- 2 -->
+      <div class="pcell reveal">
+        <span class="pnum">2</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="tg-top">
+              <span class="ava"></span>
+              <div>
+                <div class="nm">ФІТБОТ</div>
+                <div class="st">бот</div>
+              </div>
+            </div>
+            <div class="chat">
+              <div class="bub">Головне меню. Обери розділ:</div>
+              <div class="kb two">
+                <button class="btn locked">🏋️ Тренування 🔒</button>
+                <button class="btn gold">💳 Підписка</button>
+                <button class="btn">👤 Профіль</button>
+                <button class="btn">❓ Допомога</button>
+                <button class="btn" style="grid-column: 1/3">
+                  ✉️ Зв'язатися з нами
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pcap">
+          Бачить головне меню<small>«Тренування» поки 🔒</small>
+        </p>
+      </div>
+
+      <!-- 3 -->
+      <div class="pcell reveal">
+        <span class="pnum">3</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="tg-top">
+              <span class="ava"></span>
+              <div>
+                <div class="nm">ФІТБОТ</div>
+                <div class="st">бот</div>
+              </div>
+            </div>
+            <div class="chat">
+              <div class="bub me">🏋️ Тренування</div>
+              <div class="bub">
+                <b>🔒 Лише за підпискою</b><br />Оформи доступ, щоб відкрити всі
+                тренування 💪
+              </div>
+              <div class="kb">
+                <button class="btn gold">💳 Переглянути підписки</button>
+                <button class="btn">◀️ Назад</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pcap">
+          Тисне «Тренування» без підписки<small>бот пропонує оформити</small>
+        </p>
+      </div>
+
+      <!-- 4 -->
+      <div class="pcell reveal">
+        <span class="pnum">4</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="tg-top">
+              <span class="ava"></span>
+              <div>
+                <div class="nm">ФІТБОТ</div>
+                <div class="st">бот</div>
+              </div>
+            </div>
+            <div class="chat">
+              <div class="bub">
+                <b>Обери підписку 💳</b><br /><span class="muted"
+                  >Доступ до всіх тренувань і програм.</span
+                >
+              </div>
+              <div class="kb">
+                <button class="btn gold">
+                  📅 1 місяць <span class="pricetag">149 ₴</span>
+                </button>
+                <button class="btn gold">
+                  🗓️ 3 місяці <span class="pricetag">349 ₴</span>
+                </button>
+                <button class="btn gold">
+                  ⭐ 1 рік <span class="pricetag">990 ₴</span>
+                </button>
+                <button class="btn crown">
+                  👑 Назавжди <span class="pricetag">1 990 ₴</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pcap">Обирає план<small>місяць · рік · назавжди</small></p>
+      </div>
+
+      <!-- 5 -->
+      <div class="pcell reveal">
+        <span class="pnum">5</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="tg-top">
+              <span class="ava"></span>
+              <div>
+                <div class="nm">ФІТБОТ</div>
+                <div class="st">бот</div>
+              </div>
+            </div>
+            <div class="chat">
+              <div class="bub muted">Рахунок до сплати:</div>
+              <div class="invoice">
+                <div class="ih">
+                  <div class="t">ФІТБОТ — підписка</div>
+                  <div class="d">Доступ на 1 місяць</div>
+                </div>
+                <div class="ir"><span>1 місяць доступу</span><b>149 ₴</b></div>
+                <div class="pay">Сплатити 149 ₴</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pcap">
+          Оплата прямо в Telegram<small>безпечний платіж</small>
+        </p>
+      </div>
+
+      <!-- 6 -->
+      <div class="pcell reveal">
+        <span class="pnum">6</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="tg-top">
+              <span class="ava"></span>
+              <div>
+                <div class="nm">ФІТБОТ</div>
+                <div class="st">бот</div>
+              </div>
+            </div>
+            <div class="chat">
+              <div class="bub ok">
+                <b>✅ Оплату отримано!</b><br />Доступ відкрито. Дякуємо 🙌
+              </div>
+              <div class="bub">Тепер тобі доступні всі тренування.</div>
+              <div class="kb full">
+                <button class="btn cta">🏋️ До тренувань</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pcap">Доступ відкрито<small>підписка активна</small></p>
+      </div>
+
+      <!-- 7 -->
+      <div class="pcell reveal">
+        <span class="pnum">7</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="tg-top">
+              <span class="ava"></span>
+              <div>
+                <div class="nm">ФІТБОТ</div>
+                <div class="st">бот</div>
+              </div>
+            </div>
+            <div class="chat">
+              <div class="bub">Головне меню:</div>
+              <div class="kb two">
+                <button class="btn">🏋️ Тренування ✅</button>
+                <button class="btn gold">💳 Підписка</button>
+                <button class="btn">👤 Профіль</button>
+                <button class="btn">❓ Допомога</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pcap">«Тренування» розблоковано<small>замок зник</small></p>
+      </div>
+
+      <!-- 8 -->
+      <div class="pcell reveal">
+        <span class="pnum">8</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="tg-top">
+              <span class="ava"></span>
+              <div>
+                <div class="nm">ФІТБОТ</div>
+                <div class="st">бот</div>
+              </div>
+            </div>
+            <div class="chat">
+              <div class="bub">💪 Обери групу м'язів:</div>
+              <div class="kb two">
+                <button class="btn">💪 Груди</button
+                ><button class="btn">🦅 Спина</button>
+                <button class="btn">🦵 Ноги</button
+                ><button class="btn">🎯 Плечі</button>
+                <button class="btn">💪 Руки</button
+                ><button class="btn">🔥 Прес</button>
+                <button class="btn">🍑 Сідниці</button
+                ><button class="btn">🏃 Кардіо</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pcap">Вибір групи м'язів</p>
+      </div>
+
+      <!-- 9 -->
+      <div class="pcell reveal">
+        <span class="pnum">9</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="tg-top">
+              <span class="ava"></span>
+              <div>
+                <div class="nm">ФІТБОТ</div>
+                <div class="st">бот</div>
+              </div>
+            </div>
+            <div class="chat">
+              <div class="bub me">💪 Груди</div>
+              <div class="bub">Груди — обери зону:</div>
+              <div class="kb">
+                <button class="btn">⬆️ Верхня частина</button>
+                <button class="btn">➡️ Середня частина</button>
+                <button class="btn">⬇️ Нижня частина</button>
+                <button class="btn">◀️ Назад</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pcap">Вибір зони<small>верх / середина / низ</small></p>
+      </div>
+
+      <!-- 10 -->
+      <div class="pcell reveal">
+        <span class="pnum">10</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="tg-top">
+              <span class="ava"></span>
+              <div>
+                <div class="nm">ФІТБОТ</div>
+                <div class="st">бот</div>
+              </div>
+            </div>
+            <div class="chat">
+              <div class="bub">
+                Груди → Верхня частина.<br />Обери вправу або програму:
+              </div>
+              <div class="kb">
+                <button class="btn">🎬 Жим штанги на похилій</button>
+                <button class="btn">🎬 Жим гантелей на похилій</button>
+                <button class="btn">🎬 Зведення в кросовері</button>
+                <button class="btn gold">📋 Програма на 4 тижні</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pcap">Список вправ і програма</p>
+      </div>
+
+      <!-- 11 -->
+      <div class="pcell reveal">
+        <span class="pnum">11</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="tg-top">
+              <span class="ava"></span>
+              <div>
+                <div class="nm">ФІТБОТ</div>
+                <div class="st">бот</div>
+              </div>
+            </div>
+            <div class="chat">
+              <div class="bub me">🎬 Жим штанги на похилій</div>
+              <div class="vid"><span class="dur">0:45</span></div>
+              <div class="bub">
+                <b>Жим штанги на похилій лаві</b><br /><span class="muted"
+                  >3–4 підходи × 8–12 повторів. Техніка на відео ⬆️</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pcap">Бот надсилає відео вправи</p>
+      </div>
+
+      <!-- 12 -->
+      <div class="pcell reveal">
+        <span class="pnum">12</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="tg-top">
+              <span class="ava"></span>
+              <div>
+                <div class="nm">ФІТБОТ</div>
+                <div class="st">бот</div>
+              </div>
+            </div>
+            <div class="chat">
+              <div class="bub">
+                <b>👤 Твій профіль</b><br />План: <b>Місячний</b><br />Діє до:
+                09.07.2026
+              </div>
+              <div class="kb">
+                <button class="btn gold">💳 Продовжити</button>
+                <button class="btn">🏠 Меню</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pcap">Профіль і статус підписки</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 — SECTIONS OVERVIEW -->
+<section style="border-bottom: none">
+  <div class="wrap">
+    <div class="kicker reveal">
+      <span class="no">02</span>
+      <h2>Що є в боті</h2>
+    </div>
+    <p class="sub">Розділи, які бачить користувач у головному меню.</p>
+    <div class="cards">
+      <div class="card feature reveal">
+        <span class="ic">🏋️</span>
+        <h3>Тренування</h3>
+        <p>Серце бота. За підпискою — програми за групами м'язів.</p>
+        <div class="chiplist">
+          <span>Груди</span><span>Спина</span><span>Ноги</span><span>Плечі</span
+          ><span>Руки</span><span>Прес</span><span>Сідниці</span
+          ><span>Кардіо</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <span class="ic">💳</span>
+        <h3>Підписка</h3>
+        <p>Гнучкі плани доступу.</p>
+        <div class="chiplist">
+          <span>1 місяць</span><span>3 місяці</span><span>1 рік</span
+          ><span>👑 Назавжди</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <span class="ic">👤</span>
+        <h3>Мій профіль</h3>
+        <p>Поточний план і дата закінчення доступу.</p>
+      </div>
+      <div class="card reveal">
+        <span class="ic">❓</span>
+        <h3>Допомога</h3>
+        <p>Відповіді на часті питання: оплата, доступ, повернення.</p>
+      </div>
+      <div class="card reveal">
+        <span class="ic">✉️</span>
+        <h3>Зв'язатися з нами</h3>
+        <p>Швидкий контакт із підтримкою прямо в боті.</p>
+      </div>
+      <div class="card reveal">
+        <span class="ic">ℹ️</span>
+        <h3>Про бота</h3>
+        <p>Короткий опис і правила користування.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Презентація концепції Telegram-бота · шлях користувача</div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(
+    (es) => {
+      es.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.1 },
+  );
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
